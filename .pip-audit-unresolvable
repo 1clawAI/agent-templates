@@ -1,0 +1,17 @@
+# Templates whose requirements pip itself cannot resolve, so pip-audit cannot
+# audit them. NOT a list of templates allowed to be vulnerable: it is a list of
+# templates that cannot currently be checked at all, which is a different and
+# more embarrassing problem.
+#
+# Kept separate from .pip-audit-ignore on purpose. "This dependency has a known
+# issue with no fix" and "we cannot tell whether this template is safe" are
+# different statements, and merging them into one list is how the second one
+# stops being noticed.
+#
+# agentkit — `error: resolution-too-deep`. pip's backtracking resolver gives up
+#   on the dependency graph; reproduced on both Python 3.12 and 3.14, so it is
+#   the requirements and not the interpreter. pip's own hint is the fix: add
+#   lower bounds so the graph is constrainable. cryptography>=49.0.0 and
+#   pynacl>=1.6.2 were added for security reasons and did not resolve it, so
+#   this needs someone to bound the rest of the graph deliberately.
+agentkit

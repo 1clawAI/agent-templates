@@ -1,5 +1,24 @@
 langchain>=0.3.0,<1.0.0
 langchain-openai>=0.2.0,<0.4.0
-langgraph>=0.2.0,<0.4.0
+
+# langgraph REMOVED, which is also the fix for PYSEC-2026-2573/2574 (via
+# langgraph-checkpoint) and PYSEC-2026-2194/2575 + CVE-2026-104873 (via
+# langgraph-sdk).
+#
+# It was listed as `langgraph>=0.2.0,<0.4.0` and this template does not import
+# it: agent.py uses langchain.agents, langchain_core and langchain_openai only.
+# So the whole langgraph subtree was being installed, and carrying five
+# advisories, to support nothing.
+#
+# Pinning the vulnerable children instead was tried first and is impossible
+# inside that cap: langgraph 0.3.x requires langgraph-checkpoint 2.x, so
+# `langgraph-checkpoint>=4.1.1` is a ResolutionImpossible. Lifting the cap would
+# have been a major bump of a dependency with no caller. Deleting it removes the
+# advisories, the conflict and the dead weight at once.
 flask>=3.0.0
 oneclaw>=0.42.0
+
+# h11 >= 0.16.0: GHSA-vqfr-h8mv-ghfj, a CRITICAL request-smuggling flaw in the
+# chunked-encoding parser. Transitive via httpx/httpcore, so it is pinned
+# explicitly rather than left to whatever the resolver picks.
+h11>=0.16.0

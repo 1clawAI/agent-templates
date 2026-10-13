@@ -10,7 +10,11 @@ import asyncio
 from dataclasses import dataclass
 from flask import Flask, request, jsonify
 from pydantic_ai import Agent, RunContext
-from pydantic_ai.models.openai import OpenAIModel
+# `OpenAIChatModel`, not `OpenAIModel`: renamed in pydantic-ai 2.x, and the
+# floor had to move to >=2.53.0 for GHSA-6fqq-452j-qhrp. Verified against
+# 2.55.0 that OpenAIChatModel + OpenAIProvider + Agent + RunContext all
+# still compose the way this template uses them.
+from pydantic_ai.models.openai import OpenAIChatModel
 from pydantic_ai.providers.openai import OpenAIProvider
 
 app = Flask(__name__)
@@ -30,7 +34,7 @@ def create_agent() -> Agent | None:
     if not LLM_VIA_SHROUD:
         return None
 
-    model = OpenAIModel(
+    model = OpenAIChatModel(
         MODEL,
         provider=OpenAIProvider(
             base_url=f"{SHROUD_URL}/v1",

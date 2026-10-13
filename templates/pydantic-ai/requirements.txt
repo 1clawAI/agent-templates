@@ -1,3 +1,7 @@
-pydantic-ai>=0.2.0
+pydantic-ai>=2.53.0
 flask>=3.0.0
 oneclaw>=0.42.0
+# h11 >= 0.16.0: GHSA-vqfr-h8mv-ghfj, a CRITICAL request-smuggling flaw in
+# the chunked-encoding parser. Transitive via httpx/httpcore, so it is pinned
+# explicitly rather than left to whatever the resolver picks.
+h11>=0.16.0

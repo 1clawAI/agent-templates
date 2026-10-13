@@ -1,4 +1,8 @@
-llama-index-core>=0.12.0
+llama-index-core>=0.13.0
 llama-index-llms-openai-like>=0.3.0
 flask>=3.0.0
 oneclaw>=0.42.0
+# h11 >= 0.16.0: GHSA-vqfr-h8mv-ghfj, a CRITICAL request-smuggling flaw in
+# the chunked-encoding parser. Transitive via httpx/httpcore, so it is pinned
+# explicitly rather than left to whatever the resolver picks.
+h11>=0.16.0

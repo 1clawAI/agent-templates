@@ -4,3 +4,14 @@ langchain-openai>=0.2.0
 langgraph>=0.2.0
 flask>=3.0.0
 oneclaw>=0.42.0
+# PYSEC-2026-3553/3554 and GHSA-537c-gmf6-5ccf. Transitive
+# (via the oneclaw SDK's signing path), so pinned explicitly.
+cryptography>=49.0.0
+
+# PYSEC-2026-1448 and PYSEC-2026-3002.
+pynacl>=1.6.2
+
+# h11 >= 0.16.0: GHSA-vqfr-h8mv-ghfj, a CRITICAL request-smuggling flaw in
+# the chunked-encoding parser. Transitive via httpx/httpcore, so it is pinned
+# explicitly rather than left to whatever the resolver picks.
+h11>=0.16.0

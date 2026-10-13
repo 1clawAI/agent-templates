@@ -1,0 +1,16 @@
+# Advisories with no published fix, reviewed individually rather than suppressed
+# in bulk. An unexplained entry here is indistinguishable from one nobody
+# looked at, so each gets a reason and a deletion trigger.
+#
+# PYSEC-2026-3740 — nltk 3.10.3, reached as llama-index-core -> nltk (sentence
+#   splitting, over text the agent is already processing). pip-audit reports no
+#   fix version and 3.10.3 is the current release. Delete when nltk ships one.
+PYSEC-2026-3740
+#
+# chromadb 1.5.9, reached as crewai -> chromadb (its default vector store).
+#   All four report no fix version at the current release. Delete whichever
+#   drops out when chromadb publishes a patched version.
+PYSEC-2026-311
+PYSEC-2026-3813
+PYSEC-2026-3814
+PYSEC-2026-3815
