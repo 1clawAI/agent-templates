@@ -8,7 +8,7 @@
 # `USER app` because this is a template a customer's agent runs inside, reached
 # over the network. Running as root means any flaw in the agent's own code
 # starts with the ability to rewrite the image it is running from.
-FROM node:22-slim@sha256:c3de60bf2f9dd0ac6370e6117950ff62d6e339527e7472301c9c78a017978392
+FROM node:22-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     curl tini python3 make g++ && \
